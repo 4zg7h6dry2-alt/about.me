@@ -78,7 +78,7 @@ h2{font-family:'Fraunces',serif;font-weight:800;line-height:.95;margin:0}
 @keyframes rise{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(18px,-55vh) rotate(8deg)}100%{transform:translate(-8px,-115vh) rotate(-8deg)}}
 .p3 .tape,.p4 .tape{margin-top:30px}
 .seeyou{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.4rem;margin:12px 0 0;position:relative;z-index:1}
-.p4box{position:absolute;left:32px;right:32px;bottom:calc(min(100vw,480px)*1.06*.909 + 6px);z-index:1}
+.p4box{position:absolute;left:32px;right:32px;bottom:calc(min(100vw,480px)*1.06*var(--cart-r,.909) + 6px);z-index:1}
 .cart{bottom:0;left:-3%;width:106%}.p4{text-align:center}.p4 h2,.p4 .sub,.p4 .ig{position:relative;z-index:1}
 .p4.active .cart{animation:slide 1.1s cubic-bezier(.2,.9,.25,1) .2s both,float 4s ease-in-out 1.4s infinite}
 .p4.active .ig .tape{animation:stick .7s cubic-bezier(.3,1.5,.5,1) .9s both}
@@ -158,3 +158,15 @@ body{background:#2a1018}
 .hand{right:0;top:0;width:auto;height:var(--ph)}
 #secsR{top:calc(var(--ph) + 8px)}
 .slim .slimav{height:98%}
+
+.char{visibility:hidden}.char.ok{visibility:visible}
+
+/* v-final tweaks */
+.lying{right:-11%;width:118%}
+.p1 .tape{min-height:46px;padding:6px 22px;margin-top:14px}
+.p1 .tape .txt{font-size:clamp(1.3rem,6.4vw,1.9rem)}
+.p1 .tape .txt.long{font-size:.95rem}
+#h1{width:1.5rem;height:1.4rem}
+.p3{--ph:min(calc(min(100vw,480px)*.8),43dvh)}
+.em{position:absolute;z-index:30;font-size:1.8rem;pointer-events:none;transform:translate(-50%,0);animation:emrise 1.4s ease-out both}
+@keyframes emrise{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-120px) scale(1.3) rotate(var(--rot))}}
