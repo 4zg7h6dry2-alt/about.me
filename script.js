@@ -23,8 +23,8 @@ for(let i=0;i<12;i++){const d=document.createElement('div');d.className='fl';con
 const SECS=[
  {h:'hobbies',c:['making so-so graphic designs','watching series','crocheting',['making whimsical websites','(recent obsession)']]},
  {h:'fandoms (unlimited!)',c:['anything Marvel & comics: I will never be quiet']},
- {h:'favorite genres',c:['fantasy','slasher horror','historical']},
- {h:'little joys',c:['salty snacks','old cartoons','old music','old movies','books','cats']}];
+ {h:'favorite genres',c:['fantasy','slasher horror','historical dramas']},
+ {h:'little joys',c:['salty snacks','old cartoons','old music','old movies','nature','cats']}];
 const sL=document.getElementById('secsL'),sR=document.getElementById('secsR');let n=0;const ROT=[-2,1.5,-1,2.5,-1.5,1];
 SECS.forEach((s,si)=>{const sec=document.createElement('div');sec.className='sec';
   sec.innerHTML=`<span class="tp c hd">${s.h}</span><div class="chips"></div>`;
@@ -88,13 +88,15 @@ const PROJ=[
 const R5=[-1.2,1,-.8,1.3,-1,.8,-1.3];
 document.getElementById('projs').innerHTML=PROJ.map((p,i)=>`<a class="proj" href="${BASE+p.u}" target="_blank" rel="noopener" style="--r:${R5[i]}deg;animation-delay:${.3+i*.1}s"><span class="ptape">${p.n}</span><p>${p.d}</p><span class="pfoot"><span>${p.s.map(s=>`<span class="stamp ${s}">${s}</span>`).join('')}</span><b>open →</b></span></a>`).join('');
 
-// tap an avatar for a speech bubble
-const SAY={c2:['hey ♡','get a move on, cutie','green is the best color',';)'],c3:['✌','hehe ♡',],c4:['bye now!','psst… be friend me'],c5:['who, me?','stawp ;)]};
-Object.keys(SAY).forEach(id=>{const el=document.getElementById(id);let k=0;
+// tap an avatar for floating emojis
+const EMO=['🩷','🎀','🌸','💕','🫶🏼'];
+['c2','c3','c4','c5'].forEach(id=>{const el=document.getElementById(id);
   el.addEventListener('click',e=>{const f=el.closest('.face,.page'),r=f.getBoundingClientRect();
-    const x=Math.max(75,Math.min(r.width-75,e.clientX-r.left)),y=Math.max(60,e.clientY-r.top);
-    const b=document.createElement('div');b.className='sb';b.textContent=SAY[id][k++%SAY[id].length];
-    b.style.left=x+'px';b.style.top=y+'px';f.appendChild(b);setTimeout(()=>b.remove(),1800)})});
+    for(let k=0;k<3;k++){const s=document.createElement('span');s.className='em';
+      s.textContent=EMO[Math.floor(Math.random()*EMO.length)];
+      s.style.left=(e.clientX-r.left+(k-1)*24)+'px';s.style.top=(e.clientY-r.top)+'px';
+      s.style.setProperty('--dx',(Math.random()*60-30)+'px');s.style.setProperty('--rot',(Math.random()*50-25)+'deg');
+      s.style.animationDelay=(k*.08)+'s';f.appendChild(s);setTimeout(()=>s.remove(),1700)}})});
 
 // ---- image loader: finds your pictures (in assets/ or next to index.html), trims empty margins ----
 function trimImg(img){
