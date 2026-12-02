@@ -147,3 +147,6 @@ Promise.all(Object.entries(NAMES).map(async([id,n])=>{
   if(c.naturalWidth)document.documentElement.style.setProperty('--cart-r',c.naturalHeight/c.naturalWidth);
 });
 setTimeout(()=>document.querySelectorAll('.char').forEach(i=>i.classList.add('ok')),2500);
+.lying{animation:slide 1.1s cubic-bezier(.2,.9,.25,1) .2s both,floatSoft 4s ease-in-out 1.4s infinite}
+@keyframes floatSoft{50%{transform:translateY(-3px) rotate(.2deg)}}
+.p3 .nav.l{left:28px;right:auto}
