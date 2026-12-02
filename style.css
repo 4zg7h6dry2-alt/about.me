@@ -170,3 +170,8 @@ body{background:#2a1018}
 .p3{--ph:min(calc(min(100vw,480px)*.8),43dvh)}
 .em{position:absolute;z-index:30;font-size:1.8rem;pointer-events:none;transform:translate(-50%,0);animation:emrise 1.4s ease-out both}
 @keyframes emrise{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-120px) scale(1.3) rotate(var(--rot))}}
+
+/* softer float on page 1, back button to bottom-left on page 3 */
+.lying{animation:slide 1.1s cubic-bezier(.2,.9,.25,1) .2s both,floatSoft 4s ease-in-out 1.4s infinite}
+@keyframes floatSoft{50%{transform:translateY(-3px) rotate(.2deg)}}
+.p3 .nav.l{left:28px;right:auto}
