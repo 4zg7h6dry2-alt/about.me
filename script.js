@@ -24,7 +24,7 @@ const SECS=[
  {h:'hobbies',c:['graphic design','watching movies','crocheting',['making whimsical websites','(recent obsession)']]},
  {h:'fandoms (unlimited!)',c:['anything Marvel & comics: I will never be quiet']},
  {h:'favorite genres',c:['fantasy','horror','action']},
- {h:'little joys',c:['salty snacks','old cartoons','old music','old movies','chinese dramas','cats']}];
+ {h:'little joys',c:['salty snacks','old cartoons','old music','old movies','nature','cats']}];
 const sL=document.getElementById('secsL'),sR=document.getElementById('secsR');let n=0;const ROT=[-2,1.5,-1,2.5,-1.5,1];
 SECS.forEach((s,si)=>{const sec=document.createElement('div');sec.className='sec';
   sec.innerHTML=`<span class="tp c hd">${s.h}</span><div class="chips"></div>`;
@@ -89,9 +89,59 @@ const R5=[-1.2,1,-.8,1.3,-1,.8,-1.3];
 document.getElementById('projs').innerHTML=PROJ.map((p,i)=>`<a class="proj" href="${BASE+p.u}" target="_blank" rel="noopener" style="--r:${R5[i]}deg;animation-delay:${.3+i*.1}s"><span class="ptape">${p.n}</span><p>${p.d}</p><span class="pfoot"><span>${p.s.map(s=>`<span class="stamp ${s}">${s}</span>`).join('')}</span><b>open →</b></span></a>`).join('');
 
 // tap an avatar for a speech bubble
-const SAY={c2:['hiii ♡','keep going, cutie','green is the best color',' ;)'],c3:['peace ✌','hehe ♡'],c4:['psst… befriend me'],c5:['who, me?','stawp ;)','that’s me!']};
+const SAY={c2:['hiii ♡','keep going, cutie','green is the best color','yes, I’m 26 ;)'],c3:['peace ✌','hehe ♡','v for vibes'],c4:['shopping break!','my cart, my rules','psst… follow me'],c5:['who, me?','yes, you ;)','that’s me!']};
 Object.keys(SAY).forEach(id=>{const el=document.getElementById(id);let k=0;
   el.addEventListener('click',e=>{const f=el.closest('.face,.page'),r=f.getBoundingClientRect();
     const x=Math.max(75,Math.min(r.width-75,e.clientX-r.left)),y=Math.max(60,e.clientY-r.top);
     const b=document.createElement('div');b.className='sb';b.textContent=SAY[id][k++%SAY[id].length];
     b.style.left=x+'px';b.style.top=y+'px';f.appendChild(b);setTimeout(()=>b.remove(),1800)})});
+
+// ---- image loader: finds your pictures (in assets/ or next to index.html), trims empty margins ----
+function trimImg(img){
+  return new Promise(done=>{
+    const finish=()=>{img.classList.add('ok');done()};
+    const run=()=>{
+      try{
+        const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas');
+        c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);
+        const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+        for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+        const cw=x1-x0+1,ch=y1-y0+1;
+        if(x1<0||(cw===w&&ch===h))return finish();
+        const o=document.createElement('canvas');o.width=cw;o.height=ch;
+        o.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
+        img.addEventListener('load',finish,{once:true});
+        img.src=o.toDataURL('image/png');
+      }catch(e){finish()}
+    };
+    if(img.complete&&img.naturalWidth)run();else img.addEventListener('load',run,{once:true});
+  });
+}
+const NAMES={c1:'nee-lying',c2:'nee-standing',c3:'nee-peace',c4:'nee-cart',c5:'nee-pose'};
+const missing=[];
+function showMissing(){
+  let b=document.getElementById('miss');
+  if(!b){b=document.createElement('div');b.id='miss';
+    b.style.cssText="position:absolute;left:10px;right:10px;top:10px;z-index:99;background:#fff;color:#C9184A;border:3px solid #2a1018;padding:6px 10px;font:700 .8rem Fredoka,sans-serif;text-align:center;border-radius:8px";
+    document.getElementById('book').appendChild(b)}
+  b.textContent='image not found: '+missing.join(', ')+' (check the file name and folder)';
+}
+function probe(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=u})}
+async function findSrc(n){
+  for(const e of ['png','PNG','webp','jpg','jpeg'])for(const f of ['assets/',''])
+    if(await probe(f+n+'.'+e))return f+n+'.'+e;
+  return null;
+}
+Promise.all(Object.entries(NAMES).map(async([id,n])=>{
+  const img=document.getElementById(id);
+  if(!img.src.startsWith('data:')){
+    const u=await findSrc(n);
+    if(!u){missing.push(n+'.png');showMissing();img.classList.add('ok');return}
+    img.src=u;
+  }
+  await trimImg(img);
+})).then(()=>{
+  const c=document.getElementById('c4');
+  if(c.naturalWidth)document.documentElement.style.setProperty('--cart-r',c.naturalHeight/c.naturalWidth);
+});
+setTimeout(()=>document.querySelectorAll('.char').forEach(i=>i.classList.add('ok')),2500);
